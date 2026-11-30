@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Prisma · Trakt</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #000; color: #fff; font: 17px/1.45 -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; box-sizing: border-box; text-align: center; }
+  h1 { font-size: 26px; font-weight: 700; margin: 0 0 10px; }
+  p { margin: 0 0 14px; color: #b8b8b8; max-width: 30em; }
+  .ok { color: #fff; }
+  a.boton { display: inline-block; margin-top: 10px; padding: 14px 26px; border-radius: 12px; background: #fff; color: #000; font-weight: 600; text-decoration: none; }
+  .mal h1 { color: #ff8a80; }
+  small { color: #6f6f6f; display: block; margin-top: 26px; max-width: 30em; }
+</style>
+</head>
+<body>
+<main id="m">
+  <h1 id="t">Conectando Prisma con Trakt…</h1>
+  <p id="p">Un momento.</p>
+  <a class="boton" id="b" hidden>Volver a Prisma</a>
+  <small>Esta página solo devuelve a tu Prisma el permiso que acabas de dar en Trakt. No guarda nada ni ve tu contraseña.</small>
+</main>
+<script>
+// Puente de Trakt para Prisma. Trakt solo admite direcciones de retorno https en un dominio propio, asi que vuelve aqui
+// con ?code=...&state=<destino>.<azar> y esta pagina le pasa el codigo al aparato que lo pidio:
+//   - siempre: lo deja en un buzon efimero (ntfy, tema prisma-tk-<azar>) que solo conoce ese aparato; asi vale para la tele;
+//   - destino pc: ademas vuelve a la app del PC (http://127.0.0.1:8100/trakt);  destino mv: abre la app del movil.
+// El codigo solo no sirve de nada: canjearlo exige el secreto PKCE que nunca sale del aparato.
+(function () {
+  function q(n) { var m = new RegExp('[?&]' + n + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; }
+  var code = q('code'), state = q('state'), err = q('error');
+  var T = document.getElementById('t'), P = document.getElementById('p'), B = document.getElementById('b'), M = document.getElementById('m');
+  function fin(t, p, mal) { T.textContent = t; P.textContent = p; if (mal) M.className = 'mal'; else P.className = 'ok'; }
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  if (err || !code) { fin('No se ha conectado', err === 'access_denied' ? 'Has cancelado el permiso en Trakt. Puedes volver a intentarlo desde Prisma.' : 'Trakt no ha devuelto el permiso. Vuelve a Prisma e inténtalo otra vez.', true); return; }
+  var m = /^(pc|mv|tv)\.([A-Za-z0-9]{16,48})$/.exec(state);
+  if (!m || !/^[A-Za-z0-9_\-]{8,200}$/.test(code)) { fin('No se ha conectado', 'La respuesta de Trakt no es la que Prisma esperaba. Vuelve a Prisma e inténtalo otra vez.', true); return; }
+  var dest = m[1], azar = m[2];
+  var directo = dest === 'pc' ? 'http://127.0.0.1:8100/trakt?code=' + encodeURIComponent(code) + '&state=' + encodeURIComponent(state)
+    : dest === 'mv' ? 'intent://trakt?code=' + encodeURIComponent(code) + '&state=' + encodeURIComponent(state) + '#Intent;scheme=prisma;package=es.cineeva.prisma;end' : '';
+  var hecho = false;
+  function listo() {
+    if (hecho) return; hecho = true;
+    fin('Listo', dest === 'tv' ? 'Ya puedes mirar la tele: Prisma termina de conectarse sola en unos segundos.' : 'Vuelve a Prisma: termina de conectarse sola.');
+    if (directo) { B.href = directo; B.hidden = false; }
+  }
+  // buzon efimero
+  try {
+    var x = new XMLHttpRequest();
+    x.open('POST', 'https://ntfy.sh/prisma-tk-' + azar, true);
+    x.setRequestHeader('Title', 'trakt');
+    x.onload = listo; x.onerror = function () { if (directo) listo(); else fin('No se ha conectado', 'No he podido avisar a tu tele. Comprueba la conexión y vuelve a intentarlo desde Prisma.', true); };
+    x.send(JSON.stringify({ code: code, state: state }));
+  } catch (e) { if (directo) listo(); }
+  if (dest === 'pc') setTimeout(function () { location.href = directo; }, 700);
+  if (dest === 'mv') setTimeout(function () { try { location.href = directo; } catch (e) {} listo(); }, 700);
+})();
+</script>
+</body>
+</html>
