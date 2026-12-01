@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Prisma: configurar una tele</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0b0b10; color: #f2f2f6; font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  .marca { font-weight: 800; font-size: 20px; background: linear-gradient(90deg,#fff,#FF5E5B 45%,#FFC145 70%,#2ED3C6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p.sub { color: #a8a8b8; margin: 0 0 20px; }
+  label { display: block; font-weight: 600; margin: 18px 0 6px; }
+  textarea, input { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid #3a3a4a; background: #15151d; color: #fff; padding: 12px; font: inherit; }
+  textarea { height: 110px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  input { font-size: 28px; letter-spacing: 4px; text-align: center; font-variant-numeric: tabular-nums; }
+  button { margin-top: 22px; width: 100%; border: 0; border-radius: 12px; padding: 16px; font: inherit; font-weight: 700; font-size: 19px; background: #fff; color: #000; }
+  button:disabled { opacity: .5; }
+  #estado { margin-top: 18px; min-height: 24px; }
+  .ok { color: #8ff0c4; } .mal { color: #ffb0a4; }
+  .nota { color: #8a8a9a; font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">Prisma</div>
+  <h1>Configurar una tele</h1>
+  <p class="sub">Para la tele Samsung con Prisma instalado. Tu código no viaja en claro: va cifrado con los números de la tele.</p>
+
+  <label for="codigo">1. Tu código PRISMA1 (el que te pasó Iván por WhatsApp)</label>
+  <textarea id="codigo" placeholder="PRISMA1:…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+
+  <label for="numeros">2. Los 12 números que muestra la tele</label>
+  <input id="numeros" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000" maxlength="16">
+
+  <button id="enviar">Mandar a la tele</button>
+  <div id="estado"></div>
+  <p class="nota">Esta página no guarda nada y no manda tu código a ningún lado sin cifrar. Cuando la tele diga «¡Listo!», podés cerrarla.</p>
+</main>
+<script>if (/[?&]prueba=1\b/.test(location.search)) window.CINE_NTFY_BASE = '/ntfy/';   // pruebas en el PC (ntfy falso)</script>
+<script src="nacl.min.js"></script>
+<script src="cripto-emparejar.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.CINE_EMPAREJAR, $ = function (id) { return document.getElementById(id); };
+  var est = $('estado'), b = $('enviar');
+  function estado(t, cls) { est.textContent = t; est.className = cls || ''; }
+  $('numeros').addEventListener('input', function () {
+    var d = E.normalizar(this.value).slice(0, 12);
+    this.value = d.replace(/(\d{4})(?=\d)/g, '$1 ');
+  });
+  b.addEventListener('click', function () {
+    var txt = $('codigo').value.trim(), num = E.normalizar($('numeros').value);
+    if (!E.leerPrisma1(txt)) return estado('Ese código PRISMA1 no está completo. Copialo entero del mensaje de Iván.', 'mal');
+    if (!E.valido(num)) return estado('Faltan números: son 12, los que se ven grandes en la tele.', 'mal');
+    b.disabled = true; estado('Cifrando…');
+    setTimeout(function () {
+      var tema = E.tema(num), cuerpo = E.cifrar(txt, num), desde = Math.floor(Date.now() / 1000) - 2, listo = false;
+      var x = new XMLHttpRequest();
+      x.open('POST', E.NTFY + tema, true);
+      x.onload = function () {
+        if (x.status < 200 || x.status >= 300) { b.disabled = false; return estado('No se pudo mandar (error ' + x.status + '). Probá de nuevo en un minuto.', 'mal'); }
+        estado('Mandado. Esperando a que la tele conteste…');
+        var intentos = 0;
+        (function mirar() {
+          if (listo) return;
+          var y = new XMLHttpRequest();
+          y.open('GET', E.NTFY + tema + '/json?poll=1&since=' + desde, true);
+          y.onload = function () {
+            if (String(y.responseText).split('\n').some(function (l) { try { var m = JSON.parse(l); return m.event === 'message' && m.message === 'recibido'; } catch (e) { return false; } })) {
+              listo = true; $('codigo').value = ''; return estado('¡Listo! La tele ya está configurada.', 'ok');
+            }
+            if (++intentos < 20) setTimeout(mirar, 4000); else { b.disabled = false; estado('La tele no contestó. ¿Está prendida con Prisma abierto y los mismos números en pantalla?', 'mal'); }
+          };
+          y.onerror = function () { if (++intentos < 20) setTimeout(mirar, 5000); };
+          y.send();
+        })();
+      };
+      x.onerror = function () { b.disabled = false; estado('Sin conexión. Revisá internet y probá de nuevo.', 'mal'); };
+      x.send(cuerpo);
+    }, 30);
+  });
+})();
+</script>
+</body>
+</html>
