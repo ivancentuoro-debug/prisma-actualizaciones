@@ -1,0 +1,28 @@
+{
+ "canal": "avisos",
+ "v": 1,
+ "creado": "2026-12-01T12:51:51.732Z",
+ "avisos": [
+  {
+   "id": "completa-tu-prisma-1",
+   "hasta": "2027-01-31T00:00:00Z",
+   "para": {
+    "amigos": true,
+    "sinCuentaSubtitulos": true
+   },
+   "prioridad": "info",
+   "titulo": "Completa tu Prisma: más subtítulos gratis",
+   "texto": "Prisma ya funciona. Con dos cuentas gratis (SubDL y SubSource) encontrarás subtítulos en español para muchas más películas y series.",
+   "pasos": [
+    "Pulsa «Abrir ajustes».",
+    "Entra en «Completa tu Prisma».",
+    "Sigue los pasos de SubDL y SubSource (son gratis)."
+   ],
+   "boton": {
+    "accion": "abrirAjustes",
+    "dato": "completa"
+   },
+   "cerrable": true
+  }
+ ]
+}
