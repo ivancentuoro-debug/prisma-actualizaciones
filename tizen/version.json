@@ -1,11 +1,11 @@
 {
  "canal": "tizen",
- "version": "4.21.0+206aac3d1e",
- "creado": "2026-12-03T08:45:38.241Z",
+ "version": "4.21.0+ba44e5ac8f",
+ "creado": "2026-12-07T12:45:51.035Z",
  "cascaraMinima": "1.0.0",
  "paquete": {
   "archivo": "prisma-app.json",
-  "tam": 2137439,
-  "sha512": "ae03c624e91fedf3b8a89df7b8824e43ea943cb22578bad6a87f0b18e1545ba82d3f3b6f913f46b235c62d7b38d6be200cfc587c28c8d766fd57f9e2865e9830"
+  "tam": 2303124,
+  "sha512": "440630af0007958066bc97ce1534440f07b5cbd9db1140733993632c2d5f0ed2fbeb67d3d78fdfef167eafca4a15970c39828878a16f62258d44a1dc8874ff5d"
  }
 }
