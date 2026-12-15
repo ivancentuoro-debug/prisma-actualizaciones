@@ -1,18 +1,18 @@
 {
  "canal": "lg",
- "version": "4.21.0+fdc6befc1b",
- "creado": "2026-12-15T16:12:00.906Z",
+ "version": "4.21.0+968b8fe4f0",
+ "creado": "2026-12-15T16:51:24.750Z",
  "cascaraMinima": "1.2.0",
- "estable": "da00363baa074536",
+ "estable": "917d8f249859c504",
  "paquete": {
   "archivo": "prisma-app.json",
-  "tam": 8857533,
-  "sha512": "bad0bc8c2cad9d46c6b11002f2500f21a1d0b75707a002a6442db7a4958ec9be614381822edf830f4390655495b28ca3ebf83ca7fa3e410816c3b52051eb6f4e",
-  "sha256": "44b05950ef222274517427d5bb8ff6d3b8f0953ae8d07d21fbf55460de75e498"
+  "tam": 8910769,
+  "sha512": "845733070589bc22b2140c187ef2416720ab95922c9f969e517fe36b20e0e979df1166bccae40b190a8a82fe21ad3b047cdb9722c9ee625085e814d72c2d16db",
+  "sha256": "6b9200430235d5a44c2e3b61eb890da4eed66f7a71fd61536005b8677384c411"
  },
  "ipk": {
   "archivo": "Prisma-lg.ipk",
-  "tam": 4991640,
-  "sha256": "261045d41cce64ebef0ced8100ce530d8c878d83c24004cc8080fee0322c874d"
+  "tam": 5015624,
+  "sha256": "bf79e6b9d397f59c220d111bfe1676ebf120b690c234d4938d279e2ba44b87d8"
  }
 }
