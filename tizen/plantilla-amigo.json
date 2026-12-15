@@ -1,0 +1,1015 @@
+{
+  "tipo": "prisma-plantilla-amigo",
+  "v": 1,
+  "version": 2026121402,
+  "generado": "2026-12-14T19:58:38Z",
+  "config": {
+    "meta": "https://tmdb.elfhosted.com/N4IgTgDgJgRgsgUygSwIYBUCeEEGcQBcoEA9rgC4JiHlgCuCANCADYkDmJhAZqi7kxAxUAYwDWUMCQg8+AgL7Ny00hSq4xCTIRAglKspTC4AwiQB23ZO0LFDVLDh2qjAWigJedFuT0gKmCwIOgC2JB5g5n7kABZ0ITDmqMgsAEKoUOwIAApkyOTIFjrKEK5g1jG+SnEJSSnpmQgAysgAXsEE-iF8LNE1iclpLHTUBLz8CIqsqObsdKhZOniuAKJNfhRgCKghyLOEANoAuswiqOR8HPgEB6DIUMUhsAB0LOd4VSDk2B0gYQBuyGCzCSIV+ABl3hQAAQAJQQQVQAnwzFwMRIAHcAJLmAASJDBNHok0YdwenXITxgryhn2+Tk6AnKeD8oIhtLhCO2yI26OxeIJHVoDEUZMeL1oCHMKH2Sh+oRIgOBIDZOnQW2lexsqL5OPxhIIwpJYopVOeks1sq+8sZVCBKJVO1+6qlMu1-l1AoNRtFIHu4upJWiNr+iqBrKdOlyEG8qGoOsxesFRJFpL95K+ZqDcoZ-jtLJBkc60dj8Y9ia9QuJvv9ppemG2ZfpvwB4cLBpAAE1G7yK-qq6mTZn6z2c78mfaIx3u3He-z+ynjemAzTZvNFmOFUqp+y1wtlWi+8nDdW07Xh9S3nuN9bcxOC46O5DrwfPQuTyKTiAzhQzHRzL4BAAKwJhiACCWSwucWo4gA4lKWzXF8xJ+FKqAwEEEEIFBBT7J04wCHOWE4VqADq+QxFiVIkXhIAEQetDICI5DwuwhTmAAYikRg6PRfgoGxFwsPCiICFxPhULIEzMBAUiAh4VGwFiGZGn4WzkCM5iKTAynFCh8hAA",
+    "catalogos": "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/bmZ4LGRucCxhbXAsaGJtLG1wOSxhdHAsY3J1OjpFUzoxNzk0NDc2MTM2Mzk1OjA6MTpFUw%3D%3D",
+    "subtitulos": [
+      "https://opensubtitles-v3.strem.io"
+    ],
+    "cacheTele": "http://127.0.0.1:9",
+    "teleLan": "http://127.0.0.1:9",
+    "perfiles": [
+      [
+        "invitados",
+        "Invitados"
+      ]
+    ]
+  },
+  "idiomas": {
+    "es": {
+      "nombre": "Castellano (doblaje de Espa\u00f1a)",
+      "pc": {
+        "audio": "es",
+        "subIdioma": "es",
+        "subs": "smart"
+      },
+      "movil": {
+        "audio": "es",
+        "subIdioma": "es",
+        "subs": "smart"
+      }
+    },
+    "lat": {
+      "nombre": "Latino",
+      "pc": {
+        "audio": "lat",
+        "subIdioma": "lat",
+        "subs": "smart"
+      },
+      "movil": {
+        "audio": "lat",
+        "subIdioma": "lat",
+        "subs": "smart"
+      }
+    },
+    "vo": {
+      "nombre": "Versi\u00f3n original con subt\u00edtulos en castellano",
+      "pc": {
+        "audio": "original",
+        "subIdioma": "es",
+        "subs": "smart"
+      },
+      "movil": {
+        "audio": "vo",
+        "subIdioma": "es",
+        "subs": "smart"
+      }
+    },
+    "vo-lat": {
+      "nombre": "Versi\u00f3n original con subt\u00edtulos en latino",
+      "pc": {
+        "audio": "original",
+        "subIdioma": "lat",
+        "subs": "smart"
+      },
+      "movil": {
+        "audio": "vo",
+        "subIdioma": "lat",
+        "subs": "smart"
+      }
+    }
+  },
+  "servicios": {
+    "torbox": {
+      "nombre": "TorBox",
+      "formato": "^[A-Za-z0-9-]{20,80}$",
+      "comprobar": "https://api.torbox.app/v1/api/user/me",
+      "donde": "torbox.app \u2192 Settings \u2192 API Key",
+      "web": "https://torbox.app/settings"
+    },
+    "realdebrid": {
+      "nombre": "Real-Debrid",
+      "formato": "^[A-Za-z0-9]{20,80}$",
+      "comprobar": "https://api.real-debrid.com/rest/1.0/user",
+      "donde": "real-debrid.com/apitoken",
+      "web": "https://real-debrid.com/apitoken"
+    },
+    "premiumize": {
+      "nombre": "Premiumize",
+      "formato": "^[A-Za-z0-9]{10,80}$",
+      "comprobar": "https://www.premiumize.me/api/account/info",
+      "auth": "query:apikey",
+      "donde": "premiumize.me \u2192 Account \u2192 API Key",
+      "web": "https://www.premiumize.me/account"
+    },
+    "alldebrid": {
+      "nombre": "AllDebrid",
+      "formato": "^[A-Za-z0-9]{16,80}$",
+      "comprobar": "https://api.alldebrid.com/v4/user",
+      "auth": "bearer",
+      "resolver": "aparato",
+      "donde": "alldebrid.com \u2192 Apikey manager",
+      "web": "https://alldebrid.com/apikeys/"
+    },
+    "debridlink": {
+      "nombre": "Debrid-Link",
+      "formato": "^[A-Za-z0-9_-]{16,120}$",
+      "comprobar": "https://debrid-link.com/api/v2/account/infos",
+      "auth": "bearer",
+      "resolver": "aparato",
+      "donde": "debrid-link.com \u2192 Mi cuenta \u2192 API",
+      "web": "https://debrid-link.com/webapp/apikey"
+    }
+  },
+  "aiostreams": {
+    "principal": "https://aiostreams.viren070.me",
+    "instancias": [
+      "https://aiostreams.viren070.me",
+      "https://aiostreams.12312023.xyz"
+    ],
+    "fuentesFijas": {
+      "comet": "https://comet.feels.legal",
+      "stremthruTorz": "https://stremthru.13377001.xyz",
+      "mediafusion": "https://mediafusionfortheweebs.midnightignite.me",
+      "meteor": "https://meteorfortheweebs.midnightignite.me",
+      "peerflix": "https://addon.peerflix.mov",
+      "torrents-db": "https://torrentsdb.com"
+    },
+    "config": {
+      "addonName": "AIOStreams Prisma ({{SERVICIO_NOMBRE}})",
+      "addonDescription": "Todas las fuentes de {{SERVICIO_NOMBRE}} juntas: 4K y castellano primero",
+      "services": [
+        {
+          "id": "{{SERVICIO}}",
+          "enabled": true,
+          "credentials": {
+            "apiKey": "{{CLAVE}}"
+          }
+        }
+      ],
+      "presets": [
+        {
+          "type": "comet",
+          "instanceId": "comet",
+          "enabled": true,
+          "options": {
+            "name": "Comet",
+            "timeout": 5000,
+            "services": [
+              "{{SERVICIO}}"
+            ],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "scrapeDebridAccountTorrents": false,
+            "removeTrash": true,
+            "includeP2P": false
+          }
+        },
+        {
+          "type": "stremthruTorz",
+          "instanceId": "stremthruTorz",
+          "enabled": true,
+          "options": {
+            "name": "Torz",
+            "timeout": 5000,
+            "services": [
+              "{{SERVICIO}}"
+            ],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "includeP2P": false
+          }
+        },
+        {
+          "type": "mediafusion",
+          "instanceId": "mediafusion",
+          "enabled": true,
+          "options": {
+            "name": "MediaFusion",
+            "timeout": 5000,
+            "services": [
+              "{{SERVICIO}}"
+            ],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "useCachedResultsOnly": true,
+            "includeP2P": false
+          }
+        },
+        {
+          "type": "meteor",
+          "instanceId": "meteor",
+          "enabled": true,
+          "options": {
+            "name": "Meteor",
+            "timeout": 5000,
+            "services": [
+              "{{SERVICIO}}"
+            ],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "includeP2P": false,
+            "removeTrash": true
+          }
+        },
+        {
+          "type": "peerflix",
+          "instanceId": "peerflix",
+          "enabled": true,
+          "options": {
+            "name": "Peerflix",
+            "timeout": 5000,
+            "services": [
+              "{{SERVICIO}}"
+            ],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "useMultipleInstances": false,
+            "showTorrentLinks": false
+          }
+        },
+        {
+          "type": "torrents-db",
+          "instanceId": "torrents-db",
+          "enabled": true,
+          "options": {
+            "name": "TorrentsDB",
+            "timeout": 5000,
+            "services": [
+              "{{SERVICIO}}"
+            ],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "includeP2P": false,
+            "useMultipleInstances": false
+          }
+        },
+        {
+          "type": "custom",
+          "instanceId": "torrentio",
+          "enabled": true,
+          "options": {
+            "name": "Torrentio",
+            "timeout": 5000,
+            "resources": [
+              "stream"
+            ],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "manifestUrl": "https://torrentio.strem.fun/sort=qualitysize|language=spanish|qualityfilter=480p,other,scr,cam|{{SERVICIO}}={{CLAVE}}/manifest.json"
+          }
+        }
+      ],
+      "excludeUncached": true,
+      "excludedResolutions": [
+        "576p",
+        "480p",
+        "360p",
+        "240p",
+        "144p"
+      ],
+      "excludedQualities": [
+        "CAM",
+        "TS",
+        "TC",
+        "SCR",
+        "HC HD-Rip"
+      ],
+      "excludedVisualTags": [
+        "AI",
+        "Upscaled",
+        "3D",
+        "H-OU",
+        "H-SBS"
+      ],
+      "excludedEncodes": [
+        "XviD",
+        "DivX"
+      ],
+      "preferredResolutions": [
+        "2160p",
+        "1440p",
+        "1080p",
+        "720p",
+        "Unknown"
+      ],
+      "preferredLanguages": [
+        "Spanish",
+        "Multi",
+        "Dual Audio",
+        "English",
+        "Original",
+        "Japanese",
+        "Latino"
+      ],
+      "preferredQualities": [
+        "BluRay REMUX",
+        "BluRay",
+        "WEB-DL",
+        "WEBRip",
+        "HDRip",
+        "DVD REMUX",
+        "DVDRip",
+        "HDTV",
+        "Unknown"
+      ],
+      "preferredVisualTags": [
+        "HDR+DV",
+        "DV Only",
+        "HDR10+",
+        "HDR10",
+        "HDR",
+        "DV",
+        "HDR Only",
+        "IMAX",
+        "10bit",
+        "SDR",
+        "Unknown"
+      ],
+      "preferredAudioTags": [
+        "Atmos",
+        "TrueHD",
+        "DTS:X",
+        "DTS-HD MA",
+        "DTS-HD",
+        "DD+",
+        "FLAC",
+        "PCM",
+        "DTS",
+        "DD",
+        "AAC",
+        "Unknown"
+      ],
+      "preferredEncodes": [
+        "HEVC",
+        "AV1",
+        "AVC",
+        "Unknown"
+      ],
+      "syncedPreferredRegexUrls": [
+        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/regexes.json"
+      ],
+      "syncedExcludedRegexUrls": [
+        "https://git.tamtaro.de/Excluded-Regex.json"
+      ],
+      "digitalReleaseFilter": {
+        "enabled": true,
+        "tolerance": 7
+      },
+      "bitrate": {
+        "useMetadataRuntime": true,
+        "resolution": {
+          "2160p": {
+            "movies": [
+              9000000,
+              900000000
+            ],
+            "series": [
+              5000000,
+              900000000
+            ],
+            "anime": [
+              8000000,
+              900000000
+            ]
+          },
+          "1080p": {
+            "movies": [
+              2500000,
+              900000000
+            ],
+            "series": [
+              1200000,
+              900000000
+            ],
+            "anime": [
+              800000,
+              900000000
+            ]
+          }
+        }
+      },
+      "resultLimits": {
+        "resolution": 12,
+        "global": 50
+      },
+      "autoPlay": {
+        "enabled": true,
+        "method": "matchingFile"
+      },
+      "sortCriteria": {
+        "global": [
+          {
+            "key": "cached",
+            "direction": "desc"
+          },
+          {
+            "key": "resolution",
+            "direction": "desc"
+          },
+          {
+            "key": "{{PUNTOS}}",
+            "direction": "desc"
+          },
+          {
+            "key": "language",
+            "direction": "desc"
+          },
+          {
+            "key": "quality",
+            "direction": "desc"
+          },
+          {
+            "key": "regexPatterns",
+            "direction": "desc"
+          },
+          {
+            "key": "visualTag",
+            "direction": "desc"
+          },
+          {
+            "key": "audioTag",
+            "direction": "desc"
+          },
+          {
+            "key": "encode",
+            "direction": "desc"
+          },
+          {
+            "key": "bitrate",
+            "direction": "desc"
+          }
+        ]
+      },
+      "deduplicator": {
+        "enabled": true,
+        "keys": [
+          "filename",
+          "infoHash",
+          "smartDetect"
+        ],
+        "cached": "single_result",
+        "uncached": "single_result",
+        "multiGroupBehaviour": "aggressive",
+        "merge": {
+          "enabled": true,
+          "fields": [
+            "languages",
+            "subtitles",
+            "sizes"
+          ]
+        }
+      },
+      "formatter": {
+        "id": "gdrive"
+      },
+      "hideErrors": true,
+      "titleMatching": {
+        "enabled": true,
+        "mode": "contains",
+        "matchYear": true,
+        "yearTolerance": 1,
+        "requestTypes": [
+          "movie",
+          "series",
+          "anime"
+        ]
+      },
+      "seasonEpisodeMatching": {
+        "enabled": true,
+        "requestTypes": [
+          "series",
+          "anime"
+        ]
+      },
+      "languageInference": {
+        "enabled": true,
+        "sources": [
+          "title"
+        ]
+      },
+      "precacheNextEpisode": true
+    },
+    "configLocal": {
+      "addonName": "AIOStreams Prisma ({{SERVICIO_NOMBRE}}, enlaces desde tu aparato)",
+      "addonDescription": "Solo dice que versiones hay; el enlace de {{SERVICIO_NOMBRE}} lo pide tu propio aparato",
+      "services": [],
+      "presets": [
+        {
+          "type": "comet",
+          "instanceId": "comet",
+          "enabled": true,
+          "options": {
+            "name": "Comet",
+            "timeout": 5000,
+            "services": [],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "scrapeDebridAccountTorrents": false,
+            "removeTrash": true,
+            "includeP2P": true
+          }
+        },
+        {
+          "type": "stremthruTorz",
+          "instanceId": "stremthruTorz",
+          "enabled": true,
+          "options": {
+            "name": "Torz",
+            "timeout": 5000,
+            "services": [],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "includeP2P": false
+          }
+        },
+        {
+          "type": "mediafusion",
+          "instanceId": "mediafusion",
+          "enabled": true,
+          "options": {
+            "name": "MediaFusion",
+            "timeout": 5000,
+            "services": [],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "useCachedResultsOnly": true,
+            "includeP2P": false
+          }
+        },
+        {
+          "type": "meteor",
+          "instanceId": "meteor",
+          "enabled": true,
+          "options": {
+            "name": "Meteor",
+            "timeout": 5000,
+            "services": [],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "includeP2P": false,
+            "removeTrash": true
+          }
+        },
+        {
+          "type": "peerflix",
+          "instanceId": "peerflix",
+          "enabled": true,
+          "options": {
+            "name": "Peerflix",
+            "timeout": 5000,
+            "services": [],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "useMultipleInstances": false,
+            "showTorrentLinks": false
+          }
+        },
+        {
+          "type": "torrents-db",
+          "instanceId": "torrents-db",
+          "enabled": true,
+          "options": {
+            "name": "TorrentsDB",
+            "timeout": 5000,
+            "services": [],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "resources": [
+              "stream"
+            ],
+            "includeP2P": false,
+            "useMultipleInstances": false
+          }
+        },
+        {
+          "type": "custom",
+          "instanceId": "torrentio",
+          "enabled": true,
+          "options": {
+            "name": "Torrentio",
+            "timeout": 5000,
+            "resources": [
+              "stream"
+            ],
+            "mediaTypes": [
+              "movie",
+              "series",
+              "anime"
+            ],
+            "manifestUrl": "https://torrentio.strem.fun/sort=qualitysize|language=spanish|qualityfilter=480p,other,scr,cam/manifest.json"
+          }
+        }
+      ],
+      "excludeUncached": false,
+      "excludedResolutions": [
+        "576p",
+        "480p",
+        "360p",
+        "240p",
+        "144p"
+      ],
+      "excludedQualities": [
+        "CAM",
+        "TS",
+        "TC",
+        "SCR",
+        "HC HD-Rip"
+      ],
+      "excludedVisualTags": [
+        "AI",
+        "Upscaled",
+        "3D",
+        "H-OU",
+        "H-SBS"
+      ],
+      "excludedEncodes": [
+        "XviD",
+        "DivX"
+      ],
+      "preferredResolutions": [
+        "2160p",
+        "1440p",
+        "1080p",
+        "720p",
+        "Unknown"
+      ],
+      "preferredLanguages": [
+        "Spanish",
+        "Multi",
+        "Dual Audio",
+        "English",
+        "Original",
+        "Japanese",
+        "Latino"
+      ],
+      "preferredQualities": [
+        "BluRay REMUX",
+        "BluRay",
+        "WEB-DL",
+        "WEBRip",
+        "HDRip",
+        "DVD REMUX",
+        "DVDRip",
+        "HDTV",
+        "Unknown"
+      ],
+      "preferredVisualTags": [
+        "HDR+DV",
+        "DV Only",
+        "HDR10+",
+        "HDR10",
+        "HDR",
+        "DV",
+        "HDR Only",
+        "IMAX",
+        "10bit",
+        "SDR",
+        "Unknown"
+      ],
+      "preferredAudioTags": [
+        "Atmos",
+        "TrueHD",
+        "DTS:X",
+        "DTS-HD MA",
+        "DTS-HD",
+        "DD+",
+        "FLAC",
+        "PCM",
+        "DTS",
+        "DD",
+        "AAC",
+        "Unknown"
+      ],
+      "preferredEncodes": [
+        "HEVC",
+        "AV1",
+        "AVC",
+        "Unknown"
+      ],
+      "syncedPreferredRegexUrls": [
+        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/regexes.json"
+      ],
+      "syncedExcludedRegexUrls": [
+        "https://git.tamtaro.de/Excluded-Regex.json"
+      ],
+      "digitalReleaseFilter": {
+        "enabled": true,
+        "tolerance": 7
+      },
+      "bitrate": {
+        "useMetadataRuntime": true,
+        "resolution": {
+          "2160p": {
+            "movies": [
+              9000000,
+              900000000
+            ],
+            "series": [
+              5000000,
+              900000000
+            ],
+            "anime": [
+              8000000,
+              900000000
+            ]
+          },
+          "1080p": {
+            "movies": [
+              2500000,
+              900000000
+            ],
+            "series": [
+              1200000,
+              900000000
+            ],
+            "anime": [
+              800000,
+              900000000
+            ]
+          }
+        }
+      },
+      "resultLimits": {
+        "resolution": 12,
+        "global": 50
+      },
+      "autoPlay": {
+        "enabled": true,
+        "method": "matchingFile"
+      },
+      "sortCriteria": {
+        "global": [
+          {
+            "key": "resolution",
+            "direction": "desc"
+          },
+          {
+            "key": "{{PUNTOS}}",
+            "direction": "desc"
+          },
+          {
+            "key": "language",
+            "direction": "desc"
+          },
+          {
+            "key": "quality",
+            "direction": "desc"
+          },
+          {
+            "key": "regexPatterns",
+            "direction": "desc"
+          },
+          {
+            "key": "visualTag",
+            "direction": "desc"
+          },
+          {
+            "key": "audioTag",
+            "direction": "desc"
+          },
+          {
+            "key": "encode",
+            "direction": "desc"
+          },
+          {
+            "key": "bitrate",
+            "direction": "desc"
+          }
+        ]
+      },
+      "deduplicator": {
+        "enabled": true,
+        "keys": [
+          "filename",
+          "infoHash",
+          "smartDetect"
+        ],
+        "cached": "single_result",
+        "uncached": "single_result",
+        "multiGroupBehaviour": "aggressive",
+        "merge": {
+          "enabled": true,
+          "fields": [
+            "languages",
+            "subtitles",
+            "sizes"
+          ]
+        },
+        "p2p": "single_result"
+      },
+      "formatter": {
+        "id": "gdrive"
+      },
+      "hideErrors": true,
+      "titleMatching": {
+        "enabled": true,
+        "mode": "contains",
+        "matchYear": true,
+        "yearTolerance": 1,
+        "requestTypes": [
+          "movie",
+          "series",
+          "anime"
+        ]
+      },
+      "seasonEpisodeMatching": {
+        "enabled": true,
+        "requestTypes": [
+          "series",
+          "anime"
+        ]
+      },
+      "languageInference": {
+        "enabled": true,
+        "sources": [
+          "title"
+        ]
+      },
+      "precacheNextEpisode": false,
+      "serviceWrap": {
+        "enabled": false
+      }
+    },
+    "conRegex": {
+      "rankedRegexPatterns": [
+        {
+          "name": "Castellano",
+          "score": 100,
+          "pattern": "/(castellano|castilian|\\bcast\\b|\\bspa(nish)?[ ._-]?(spain|esp?)\\b|\\bes[-_]es\\b|\\bESP\\b|\\[ES\\])/i"
+        },
+        {
+          "name": "Latino",
+          "score": -100,
+          "pattern": "/(latino|\\blat\\b|\\bspa(nish)?[ ._-]?(lat|la|mx|419)\\b|\\bes[-_](419|mx|la)\\b)/i"
+        }
+      ]
+    },
+    "sinRegex": {
+      "rankedStreamExpressions": [
+        {
+          "expression": "keyword(streams, 'filename,folderName', 'castellano', 'castilian', 'cast', 'spanish spain', 'spanish esp', 'spanish es', 'spa spain', 'spa esp', 'spa es', 'es-es', 'es_es', 'ESP', '[ES]')",
+          "score": 100,
+          "enabled": true
+        },
+        {
+          "expression": "keyword(streams, 'filename,folderName', 'latino', 'lat', 'spanish lat', 'spanish la', 'spanish mx', 'spanish 419', 'spa lat', 'spa la', 'spa mx', 'spa 419', 'es-419', 'es-mx', 'es-la', 'es_419', 'es_mx', 'es_la')",
+          "score": -100,
+          "enabled": true
+        }
+      ]
+    }
+  },
+  "reserva": {
+    "torrentio": "https://torrentio.strem.fun/sort=qualitysize|language=spanish|qualityfilter=480p,other,scr,cam|debridoptions=nodownloadlinks|{{SERVICIO}}={{CLAVE}}",
+    "comet": {
+      "base": "https://comet.feels.legal",
+      "ajustes": {
+        "maxResultsPerResolution": 10,
+        "maxSize": 0,
+        "cachedOnly": true,
+        "sortCachedUncachedTogether": false,
+        "removeTrash": true,
+        "resultFormat": [
+          "all"
+        ],
+        "debridServices": [
+          {
+            "service": "{{SERVICIO}}",
+            "apiKey": "{{CLAVE}}"
+          }
+        ],
+        "enableTorrent": false,
+        "deduplicateStreams": true,
+        "scrapeDebridAccountTorrents": false,
+        "debridStreamProxyPassword": "",
+        "languages": {
+          "required": [],
+          "allowed": [],
+          "exclude": [],
+          "preferred": [
+            "es"
+          ]
+        },
+        "resolutions": {
+          "r576p": false,
+          "r480p": false,
+          "r360p": false,
+          "r240p": false,
+          "unknown": false
+        },
+        "options": {
+          "remove_ranks_under": -10000000000,
+          "allow_english_in_languages": false,
+          "remove_unknown_languages": false
+        }
+      }
+    }
+  },
+  "reservaLocal": {
+    "torrentio": "https://torrentio.strem.fun/sort=qualitysize|language=spanish|qualityfilter=480p,other,scr,cam",
+    "comet": {
+      "base": "https://comet.feels.legal",
+      "ajustes": {
+        "maxResultsPerResolution": 10,
+        "maxSize": 0,
+        "cachedOnly": false,
+        "sortCachedUncachedTogether": false,
+        "removeTrash": true,
+        "resultFormat": [
+          "all"
+        ],
+        "debridServices": [],
+        "enableTorrent": true,
+        "deduplicateStreams": true,
+        "scrapeDebridAccountTorrents": false,
+        "debridStreamProxyPassword": "",
+        "languages": {
+          "required": [],
+          "allowed": [],
+          "exclude": [],
+          "preferred": [
+            "es"
+          ]
+        },
+        "resolutions": {
+          "r576p": false,
+          "r480p": false,
+          "r360p": false,
+          "r240p": false,
+          "unknown": false
+        },
+        "options": {
+          "remove_ranks_under": -10000000000,
+          "allow_english_in_languages": false,
+          "remove_unknown_languages": false
+        }
+      }
+    }
+  }
+}
