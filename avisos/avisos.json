@@ -1,8 +1,324 @@
 {
  "canal": "avisos",
  "v": 1,
- "creado": "2026-12-01T12:51:51.732Z",
+ "creado": "2026-12-15T08:16:31.880Z",
  "avisos": [
+  {
+   "id": "traslado-movil-1",
+   "tema": "version",
+   "hasta": "2027-01-15T00:00:00Z",
+   "para": {
+    "grupo": true,
+    "aparatos": [
+     "movil"
+    ],
+    "sinNube": true
+   },
+   "prioridad": "importante",
+   "titulo": "Pon al día Prisma en este móvil",
+   "texto": "Para que tus notas y listas compartidas sigan al día, este móvil tiene que recoger lo último. Tarda un momento.",
+   "pasos": [
+    "Pulsa «Comprobar ahora».",
+    "Espera unos segundos: Prisma se vuelve a abrir sola.",
+    "Si el aviso sigue saliendo mañana, díselo al administrador."
+   ],
+   "pasosSinBoton": [
+    "Ve a Ajustes y pulsa «Buscar actualización».",
+    "Si hay una versión nueva, pulsa «Instalar».",
+    "Vuelve a abrir Prisma. Si el aviso sigue, díselo al administrador."
+   ],
+   "boton": {
+    "accion": "recargarConfig"
+   },
+   "cerrable": true,
+   "repetir": 168,
+   "i18n": {
+    "es-419": {
+     "titulo": "Actualiza Prisma en este celular",
+     "texto": "Para que tus notas y listas compartidas sigan al día, este celular tiene que descargar lo último. Tarda un momento.",
+     "pasos": [
+      "Toca «Comprobar ahora».",
+      "Espera unos segundos: Prisma se vuelve a abrir sola.",
+      "Si el aviso sigue apareciendo mañana, díselo al administrador."
+     ],
+     "pasosSinBoton": [
+      "Ve a Configuración y toca «Buscar actualización».",
+      "Si hay una versión nueva, toca «Instalar».",
+      "Vuelve a abrir Prisma. Si el aviso sigue, díselo al administrador."
+     ]
+    },
+    "es-AR": {
+     "titulo": "Actualizá Prisma en este celular",
+     "texto": "Para que tus notas y listas compartidas sigan al día, este celular tiene que descargar lo último. Tarda un momento.",
+     "pasos": [
+      "Tocá «Comprobar ahora».",
+      "Esperá unos segundos: Prisma se vuelve a abrir sola.",
+      "Si el aviso sigue apareciendo mañana, decíselo al administrador."
+     ],
+     "pasosSinBoton": [
+      "Andá a Configuración y tocá «Buscar actualización».",
+      "Si hay una versión nueva, tocá «Instalar».",
+      "Volvé a abrir Prisma. Si el aviso sigue, decíselo al administrador."
+     ]
+    },
+    "en": {
+     "titulo": "Update Prisma on this phone",
+     "texto": "To keep your shared ratings and lists up to date, this phone needs to get the latest. It only takes a moment.",
+     "pasos": [
+      "Tap “Check now”.",
+      "Wait a few seconds: Prisma will reopen by itself.",
+      "If this notice is still here tomorrow, tell the administrator."
+     ],
+     "pasosSinBoton": [
+      "Go to Settings and tap “Check for updates”.",
+      "If there’s a new version, tap “Install”.",
+      "Open Prisma again. If the notice is still here, tell the administrator."
+     ]
+    },
+    "pt": {
+     "titulo": "Atualize o Prisma neste celular",
+     "texto": "Para que suas notas e listas compartilhadas continuem em dia, este celular precisa baixar o mais recente. Leva só um momento.",
+     "pasos": [
+      "Toque em “Verificar agora”.",
+      "Espere alguns segundos: o Prisma abre de novo sozinho.",
+      "Se o aviso continuar aparecendo amanhã, avise o administrador."
+     ],
+     "pasosSinBoton": [
+      "Vá em Configurações e toque em “Buscar atualização”.",
+      "Se houver uma versão nova, toque em “Instalar”.",
+      "Abra o Prisma de novo. Se o aviso continuar, avise o administrador."
+     ]
+    },
+    "fr": {
+     "titulo": "Mets à jour Prisma sur ce téléphone",
+     "texto": "Pour que tes notes et listes partagées restent à jour, ce téléphone doit récupérer les dernières nouveautés. Ça ne prend qu’un instant.",
+     "pasos": [
+      "Appuie sur « Vérifier maintenant ».",
+      "Attends quelques secondes : Prisma se rouvre tout seul.",
+      "Si cet avis est encore là demain, dis-le à l’administrateur."
+     ],
+     "pasosSinBoton": [
+      "Va dans Réglages et appuie sur « Rechercher une mise à jour ».",
+      "S’il y a une nouvelle version, appuie sur « Installer ».",
+      "Rouvre Prisma. Si l’avis est toujours là, dis-le à l’administrateur."
+     ]
+    },
+    "it": {
+     "titulo": "Aggiorna Prisma su questo telefono",
+     "texto": "Perché i tuoi voti e le liste condivise restino aggiornati, questo telefono deve scaricare le ultime novità. Ci vuole un attimo.",
+     "pasos": [
+      "Tocca «Verifica ora».",
+      "Aspetta qualche secondo: Prisma si riapre da solo.",
+      "Se l’avviso compare ancora domani, dillo all’amministratore."
+     ],
+     "pasosSinBoton": [
+      "Vai in Impostazioni e tocca «Cerca aggiornamenti».",
+      "Se c’è una nuova versione, tocca «Installa».",
+      "Riapri Prisma. Se l’avviso resta, dillo all’amministratore."
+     ]
+    },
+    "de": {
+     "titulo": "Aktualisiere Prisma auf diesem Handy",
+     "texto": "Damit deine geteilten Bewertungen und Listen aktuell bleiben, muss dieses Handy das Neueste abrufen. Das dauert nur einen Moment.",
+     "pasos": [
+      "Tippe auf „Jetzt prüfen“.",
+      "Warte ein paar Sekunden: Prisma öffnet sich von selbst neu.",
+      "Wenn der Hinweis morgen noch da ist, sag es dem Administrator."
+     ],
+     "pasosSinBoton": [
+      "Geh zu Einstellungen und tippe auf „Nach Updates suchen“.",
+      "Wenn es eine neue Version gibt, tippe auf „Installieren“.",
+      "Öffne Prisma erneut. Wenn der Hinweis bleibt, sag es dem Administrator."
+     ]
+    },
+    "ca": {
+     "titulo": "Posa al dia Prisma en aquest mòbil",
+     "texto": "Perquè les teves notes i llistes compartides continuïn al dia, aquest mòbil ha de recollir el més nou. Només triga un moment.",
+     "pasos": [
+      "Toca «Comprova ara».",
+      "Espera uns segons: Prisma es torna a obrir sola.",
+      "Si l’avís continua sortint demà, digues-ho a l’administrador."
+     ],
+     "pasosSinBoton": [
+      "Ves a Configuració i toca «Cercar actualització».",
+      "Si hi ha una versió nova, toca «Instal·lar».",
+      "Torna a obrir Prisma. Si l’avís continua, digues-ho a l’administrador."
+     ]
+    },
+    "ca-mallorca": {
+     "titulo": "Posa al dia Prisma a n’aquest mòbil",
+     "texto": "Perquè ses teves notes i llistes compartides segueixin al dia, aquest mòbil ha de recollir lo més nou. Només tarda un moment.",
+     "pasos": [
+      "Toca «Comprova ara».",
+      "Espera uns segons: Prisma es torna obrir tota sola.",
+      "Si s’avís segueix sortint demà, digues-ho a s’administrador."
+     ],
+     "pasosSinBoton": [
+      "Vés a Configuració i toca «Cercar actualització».",
+      "Si hi ha una versió nova, toca «Instal·lar».",
+      "Torna obrir Prisma. Si s’avís segueix, digues-ho a s’administrador."
+     ]
+    }
+   }
+  },
+  {
+   "id": "traslado-portatil-1",
+   "tema": "version",
+   "hasta": "2027-01-15T00:00:00Z",
+   "para": {
+    "grupo": true,
+    "aparatos": [
+     "portatil"
+    ],
+    "sinNube": true
+   },
+   "prioridad": "importante",
+   "titulo": "Pon al día Prisma en este ordenador",
+   "texto": "Para que tus notas y listas compartidas sigan al día, este ordenador tiene que recoger lo último. Tarda un momento.",
+   "pasos": [
+    "Pulsa «Comprobar ahora».",
+    "Espera un poco: si hay algo nuevo, Prisma se recarga sola.",
+    "Si el aviso sigue saliendo mañana, cierra Prisma del todo y vuelve a abrirlo."
+   ],
+   "pasosSinBoton": [
+    "Cierra Prisma del todo.",
+    "Vuelve a abrirlo y espera un minuto.",
+    "Si el aviso sigue saliendo, díselo al administrador."
+   ],
+   "boton": {
+    "accion": "recargarConfig"
+   },
+   "cerrable": true,
+   "repetir": 168,
+   "i18n": {
+    "es-419": {
+     "titulo": "Actualiza Prisma en esta computadora",
+     "texto": "Para que tus notas y listas compartidas sigan al día, esta computadora tiene que descargar lo último. Tarda un momento.",
+     "pasos": [
+      "Haz clic en «Comprobar ahora».",
+      "Espera un poco: si hay algo nuevo, Prisma se recarga sola.",
+      "Si el aviso sigue apareciendo mañana, cierra Prisma por completo y vuelve a abrirlo."
+     ],
+     "pasosSinBoton": [
+      "Cierra Prisma por completo.",
+      "Vuelve a abrirlo y espera un minuto.",
+      "Si el aviso sigue apareciendo, díselo al administrador."
+     ]
+    },
+    "es-AR": {
+     "titulo": "Actualizá Prisma en esta computadora",
+     "texto": "Para que tus notas y listas compartidas sigan al día, esta computadora tiene que descargar lo último. Tarda un momento.",
+     "pasos": [
+      "Hacé clic en «Comprobar ahora».",
+      "Esperá un poco: si hay algo nuevo, Prisma se recarga sola.",
+      "Si el aviso sigue apareciendo mañana, cerrá Prisma del todo y volvé a abrirlo."
+     ],
+     "pasosSinBoton": [
+      "Cerrá Prisma del todo.",
+      "Volvé a abrirlo y esperá un minuto.",
+      "Si el aviso sigue apareciendo, decíselo al administrador."
+     ]
+    },
+    "en": {
+     "titulo": "Update Prisma on this computer",
+     "texto": "To keep your shared ratings and lists up to date, this computer needs to get the latest. It only takes a moment.",
+     "pasos": [
+      "Click “Check now”.",
+      "Wait a moment: if there’s something new, Prisma reloads by itself.",
+      "If this notice is still here tomorrow, close Prisma completely and open it again."
+     ],
+     "pasosSinBoton": [
+      "Close Prisma completely.",
+      "Open it again and wait a minute.",
+      "If the notice is still here, tell the administrator."
+     ]
+    },
+    "pt": {
+     "titulo": "Atualize o Prisma neste computador",
+     "texto": "Para que suas notas e listas compartilhadas continuem em dia, este computador precisa baixar o mais recente. Leva só um momento.",
+     "pasos": [
+      "Clique em “Verificar agora”.",
+      "Espere um pouco: se houver algo novo, o Prisma recarrega sozinho.",
+      "Se o aviso continuar aparecendo amanhã, feche o Prisma por completo e abra de novo."
+     ],
+     "pasosSinBoton": [
+      "Feche o Prisma por completo.",
+      "Abra de novo e espere um minuto.",
+      "Se o aviso continuar aparecendo, avise o administrador."
+     ]
+    },
+    "fr": {
+     "titulo": "Mets à jour Prisma sur cet ordinateur",
+     "texto": "Pour que tes notes et listes partagées restent à jour, cet ordinateur doit récupérer les dernières nouveautés. Ça ne prend qu’un instant.",
+     "pasos": [
+      "Clique sur « Vérifier maintenant ».",
+      "Attends un peu : s’il y a du nouveau, Prisma se recharge tout seul.",
+      "Si cet avis est encore là demain, ferme complètement Prisma et rouvre-le."
+     ],
+     "pasosSinBoton": [
+      "Ferme complètement Prisma.",
+      "Rouvre-le et attends une minute.",
+      "Si l’avis est toujours là, dis-le à l’administrateur."
+     ]
+    },
+    "it": {
+     "titulo": "Aggiorna Prisma su questo computer",
+     "texto": "Perché i tuoi voti e le liste condivise restino aggiornati, questo computer deve scaricare le ultime novità. Ci vuole un attimo.",
+     "pasos": [
+      "Clicca «Verifica ora».",
+      "Aspetta un po’: se c’è qualcosa di nuovo, Prisma si ricarica da solo.",
+      "Se l’avviso compare ancora domani, chiudi del tutto Prisma e riaprilo."
+     ],
+     "pasosSinBoton": [
+      "Chiudi del tutto Prisma.",
+      "Riaprilo e aspetta un minuto.",
+      "Se l’avviso compare ancora, dillo all’amministratore."
+     ]
+    },
+    "de": {
+     "titulo": "Aktualisiere Prisma auf diesem Computer",
+     "texto": "Damit deine geteilten Bewertungen und Listen aktuell bleiben, muss dieser Computer das Neueste abrufen. Das dauert nur einen Moment.",
+     "pasos": [
+      "Klicke auf „Jetzt prüfen“.",
+      "Warte kurz: Wenn es etwas Neues gibt, lädt Prisma von selbst neu.",
+      "Wenn der Hinweis morgen noch da ist, schließe Prisma ganz und öffne es wieder."
+     ],
+     "pasosSinBoton": [
+      "Schließe Prisma ganz.",
+      "Öffne es wieder und warte eine Minute.",
+      "Wenn der Hinweis immer noch da ist, sag es dem Administrator."
+     ]
+    },
+    "ca": {
+     "titulo": "Posa al dia Prisma en aquest ordinador",
+     "texto": "Perquè les teves notes i llistes compartides continuïn al dia, aquest ordinador ha de recollir el més nou. Només triga un moment.",
+     "pasos": [
+      "Fes clic a «Comprova ara».",
+      "Espera una mica: si hi ha alguna cosa nova, Prisma es recarrega sola.",
+      "Si l’avís continua sortint demà, tanca Prisma del tot i torna-la a obrir."
+     ],
+     "pasosSinBoton": [
+      "Tanca Prisma del tot.",
+      "Torna-la a obrir i espera un minut.",
+      "Si l’avís continua sortint, digues-ho a l’administrador."
+     ]
+    },
+    "ca-mallorca": {
+     "titulo": "Posa al dia Prisma a n’aquest ordinador",
+     "texto": "Perquè ses teves notes i llistes compartides segueixin al dia, aquest ordinador ha de recollir lo més nou. Només tarda un moment.",
+     "pasos": [
+      "Fes clic a «Comprova ara».",
+      "Espera un poc: si hi ha qualque cosa nova, Prisma es recarrega tota sola.",
+      "Si s’avís segueix sortint demà, tanca Prisma del tot i torna-la obrir."
+     ],
+     "pasosSinBoton": [
+      "Tanca Prisma del tot.",
+      "Torna-la obrir i espera un minut.",
+      "Si s’avís segueix sortint, digues-ho a s’administrador."
+     ]
+    }
+   }
+  },
   {
    "id": "completa-tu-prisma-1",
    "hasta": "2027-01-31T00:00:00Z",
@@ -22,7 +338,90 @@
     "accion": "abrirAjustes",
     "dato": "completa"
    },
-   "cerrable": true
+   "cerrable": true,
+   "i18n": {
+    "es-419": {
+     "titulo": "Completa tu Prisma: más subtítulos gratis",
+     "texto": "Prisma ya funciona. Con dos cuentas gratis (SubDL y SubSource) encontrarás subtítulos en español para muchas más películas y series.",
+     "pasos": [
+      "Toca «Abrir configuración».",
+      "Entra en «Completa tu Prisma».",
+      "Sigue los pasos de SubDL y SubSource (son gratis)."
+     ]
+    },
+    "es-AR": {
+     "titulo": "Completá tu Prisma: más subtítulos gratis",
+     "texto": "Prisma ya funciona. Con dos cuentas gratis (SubDL y SubSource) vas a encontrar subtítulos en español para muchas más películas y series.",
+     "pasos": [
+      "Tocá «Abrir configuración».",
+      "Entrá en «Completá tu Prisma».",
+      "Seguí los pasos de SubDL y SubSource (son gratis)."
+     ]
+    },
+    "en": {
+     "titulo": "Complete your Prisma: more free subtitles",
+     "texto": "Prisma already works. With two free accounts (SubDL and SubSource) you’ll find subtitles for many more movies and shows.",
+     "pasos": [
+      "Tap “Open settings”.",
+      "Go to “Complete your Prisma”.",
+      "Follow the steps for SubDL and SubSource (they’re free)."
+     ]
+    },
+    "pt": {
+     "titulo": "Complete seu Prisma: mais legendas grátis",
+     "texto": "O Prisma já funciona. Com duas contas grátis (SubDL e SubSource), você vai encontrar legendas para muito mais filmes e séries.",
+     "pasos": [
+      "Toque em “Abrir configurações”.",
+      "Entre em “Complete seu Prisma”.",
+      "Siga os passos do SubDL e do SubSource (são grátis)."
+     ]
+    },
+    "fr": {
+     "titulo": "Complète ton Prisma : plus de sous-titres gratuits",
+     "texto": "Prisma fonctionne déjà. Avec deux comptes gratuits (SubDL et SubSource), tu trouveras des sous-titres pour beaucoup plus de films et de séries.",
+     "pasos": [
+      "Appuie sur « Ouvrir les réglages ».",
+      "Va dans « Complète ton Prisma ».",
+      "Suis les étapes de SubDL et SubSource (c’est gratuit)."
+     ]
+    },
+    "it": {
+     "titulo": "Completa il tuo Prisma: più sottotitoli gratis",
+     "texto": "Prisma funziona già. Con due account gratuiti (SubDL e SubSource) troverai sottotitoli per molti più film e serie.",
+     "pasos": [
+      "Tocca «Apri impostazioni».",
+      "Entra in «Completa il tuo Prisma».",
+      "Segui i passaggi di SubDL e SubSource (sono gratis)."
+     ]
+    },
+    "de": {
+     "titulo": "Vervollständige dein Prisma: mehr Untertitel gratis",
+     "texto": "Prisma funktioniert schon. Mit zwei kostenlosen Konten (SubDL und SubSource) findest du Untertitel für viel mehr Filme und Serien.",
+     "pasos": [
+      "Tippe auf „Einstellungen öffnen“.",
+      "Geh zu „Vervollständige dein Prisma“.",
+      "Folge den Schritten für SubDL und SubSource (sie sind kostenlos)."
+     ]
+    },
+    "ca": {
+     "titulo": "Completa el teu Prisma: més subtítols gratis",
+     "texto": "Prisma ja funciona. Amb dos comptes gratuïts (SubDL i SubSource) trobaràs subtítols per a moltes més pel·lícules i sèries.",
+     "pasos": [
+      "Toca «Obre la configuració».",
+      "Entra a «Completa el teu Prisma».",
+      "Segueix els passos de SubDL i SubSource (són gratis)."
+     ]
+    },
+    "ca-mallorca": {
+     "titulo": "Completa es teu Prisma: més subtítols de franc",
+     "texto": "Prisma ja funciona. Amb dos comptes de franc (SubDL i SubSource) trobaràs subtítols per a moltes més pel·lícules i sèries.",
+     "pasos": [
+      "Toca «Obre sa configuració».",
+      "Entra a «Completa el teu Prisma».",
+      "Segueix es passos de SubDL i SubSource (són de franc)."
+     ]
+    }
+   }
   }
  ]
 }
