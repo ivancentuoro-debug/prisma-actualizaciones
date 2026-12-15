@@ -15,7 +15,14 @@
   label { display: block; font-weight: 600; margin: 18px 0 6px; }
   textarea, input { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid #3a3a4a; background: #15151d; color: #fff; padding: 12px; font: inherit; }
   textarea { height: 110px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
-  input { font-size: 28px; letter-spacing: 4px; text-align: center; font-variant-numeric: tabular-nums; }
+  #numeros { font-size: 28px; letter-spacing: 4px; text-align: center; font-variant-numeric: tabular-nums; }
+  select { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid #3a3a4a; background: #15151d; color: #fff; padding: 12px; font: inherit; }
+  .modos { display: flex; gap: 8px; margin: 4px 0 6px; }
+  .modos button { margin: 0; padding: 12px 8px; font-size: 16px; background: #1d1d27; color: #d8d8e4; border: 1px solid #3a3a4a; }
+  .modos button[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+  .ayuda { color: #8a8a9a; font-size: 14px; margin: 6px 0 0; }
+  .oculto { display: none; }
+  .aviso { color: #ffd98a; }
   button { margin-top: 22px; width: 100%; border: 0; border-radius: 12px; padding: 16px; font: inherit; font-weight: 700; font-size: 19px; background: #fff; color: #000; }
   button:disabled { opacity: .5; }
   #estado { margin-top: 18px; min-height: 24px; }
@@ -27,10 +34,30 @@
 <main>
   <div class="marca">Prisma</div>
   <h1>Configurar una tele</h1>
-  <p class="sub">Para la tele Samsung con Prisma instalado. Tu código no viaja en claro: va cifrado con los números de la tele.</p>
+  <p class="sub">Para la tele Samsung con Prisma instalado. Configurala con tu cuenta de TorBox o Real-Debrid, o con un código PRISMA1. Nada viaja en claro: va cifrado con los números de la tele.</p>
 
-  <label for="codigo">1. Tu código PRISMA1 (el que te pasó Iván por WhatsApp)</label>
-  <textarea id="codigo" placeholder="PRISMA1:…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  <div class="modos" role="group" aria-label="Cómo configurar">
+    <button type="button" id="modo-cuenta" aria-pressed="true">Con mi cuenta</button>
+    <button type="button" id="modo-codigo" aria-pressed="false">Tengo un código PRISMA1</button>
+  </div>
+
+  <div id="bloque-cuenta">
+    <label for="servicio">1. Tu servicio</label>
+    <select id="servicio"></select>
+    <label for="clave">Tu clave</label>
+    <input id="clave" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí tu clave">
+    <p class="ayuda" id="donde"></p>
+    <label for="nombre">Tu nombre en la tele</label>
+    <input id="nombre" type="text" autocomplete="off" maxlength="20" placeholder="Por ejemplo, Ana">
+    <label for="idioma">Cómo prefieres ver las películas</label>
+    <select id="idioma"></select>
+    <p class="ayuda">Tu clave no se guarda en esta página: va cifrada a tu tele y solo se queda allí.</p>
+  </div>
+
+  <div id="bloque-codigo" class="oculto">
+    <label for="codigo">1. Tu código PRISMA1 (el que te pasaron por WhatsApp)</label>
+    <textarea id="codigo" placeholder="PRISMA1:…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  </div>
 
   <label for="numeros">2. Los 12 números que muestra la tele</label>
   <input id="numeros" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000" maxlength="16">
@@ -46,24 +73,143 @@
 (function () {
   'use strict';
   var E = window.CINE_EMPAREJAR, $ = function (id) { return document.getElementById(id); };
-  var est = $('estado'), b = $('enviar');
+  var est = $('estado'), b = $('enviar'), modo = 'cuenta', P = null, plantillaMal = false;
   function estado(t, cls) { est.textContent = t; est.className = cls || ''; }
+  // ---- (14-12, 1.40) «Con mi cuenta»: un amigo configura su tele con SU TorBox o Real-Debrid, sin código de nadie.
+  // Lo mismo que el asistente de amigos de Prisma para Windows (pc\prisma-pc.js: validarAmigo, comprobarClave,
+  // reservaSinAio, configDeAmigo) con la plantilla PUBLICA (plantilla-amigo.json, junto a esta página): nada de la cuenta
+  // de nadie dentro. Diferencia: sin AIOStreams propio (sus instancias no dejan crear usuarios desde una página, por
+  // CORS): enlaces de Torrentio + Comet con su clave, igual que la reserva del asistente. La clave se intenta comprobar
+  // con su servicio; si el navegador no lo deja (CORS), se avisa y se sigue.
+  function ponerModo(m) {
+    modo = m;
+    $('modo-cuenta').setAttribute('aria-pressed', String(m === 'cuenta')); $('modo-codigo').setAttribute('aria-pressed', String(m === 'codigo'));
+    $('bloque-cuenta').className = m === 'cuenta' ? '' : 'oculto'; $('bloque-codigo').className = m === 'codigo' ? '' : 'oculto';
+    estado(m === 'cuenta' && plantillaMal ? 'No pude cargar los datos de Prisma. Recargá la página o usá un código PRISMA1.' : '', m === 'cuenta' && plantillaMal ? 'mal' : '');
+  }
+  $('modo-cuenta').addEventListener('click', function () { ponerModo('cuenta'); });
+  $('modo-codigo').addEventListener('click', function () { ponerModo('codigo'); });
+  var esHttps = function (v) { return typeof v === 'string' && /^https:\/\/[^\s"'<>]+$/.test(v); };
+  function plantillaBuena(p) {
+    if (!p || p.tipo !== 'prisma-plantilla-amigo' || p.v !== 1 || !(Number(p.version) > 0)) return false;
+    if (!p.config || !esHttps(p.config.meta) || !p.servicios || !p.idiomas || !p.reserva || !esHttps(p.reserva.torrentio)) return false;
+    var hay = 0; ['torbox', 'realdebrid'].forEach(function (k) { if (p.servicios[k] && esHttps(p.servicios[k].comprobar) && typeof p.servicios[k].formato === 'string') hay++; });
+    return hay > 0;
+  }
+  function opcion(sel, v, txt) { var o = document.createElement('option'); o.value = v; o.textContent = txt; sel.appendChild(o); }
+  function ponerDonde() { var s = P && P.servicios[$('servicio').value]; $('donde').textContent = s && s.donde ? 'Dónde está: ' + s.donde : ''; }
+  (function cargarPlantilla() {
+    var x = new XMLHttpRequest(); x.open('GET', 'plantilla-amigo.json?t=' + Date.now(), true);
+    x.onload = function () {
+      var p = null; try { p = JSON.parse(String(x.responseText || '').replace(/^\uFEFF/, '')); } catch (e) {}
+      if (x.status !== 200 || !plantillaBuena(p)) { plantillaMal = true; if (modo === 'cuenta') ponerModo('cuenta'); return; }
+      P = p;
+      ['torbox', 'realdebrid'].forEach(function (k) { if (P.servicios[k]) opcion($('servicio'), k, P.servicios[k].nombre || k); });
+      Object.keys(P.idiomas).forEach(function (k) { if (P.idiomas[k] && P.idiomas[k].pc) opcion($('idioma'), k, P.idiomas[k].nombre || k); });
+      ponerDonde();
+    };
+    x.onerror = function () { plantillaMal = true; if (modo === 'cuenta') ponerModo('cuenta'); };
+    x.send();
+  })();
+  $('servicio').addEventListener('change', ponerDonde);
+  function sustituir(x, m) {
+    var k, o;
+    if (typeof x === 'string') { for (k in m) if (m.hasOwnProperty(k)) x = x.split(k).join(m[k]); return x; }
+    if (Object.prototype.toString.call(x) === '[object Array]') return x.map(function (y) { return sustituir(y, m); });
+    if (x && typeof x === 'object') { o = {}; for (k in x) if (x.hasOwnProperty(k)) o[k] = sustituir(x[k], m); return o; }
+    return x;
+  }
+  // como validarAmigo: {serv, nom, clave, nombre, idioma} o {e:'texto'}
+  function datosCuenta() {
+    var serv = $('servicio').value, s = P.servicios[serv];
+    if (!s) return { e: 'Elegí TorBox o Real-Debrid.' };
+    var nom = s.nombre || serv, clave = String($('clave').value || '').replace(/\s+/g, ''), re = null;
+    if (!clave) return { e: 'Escribí o pegá tu clave de ' + nom + '.' };
+    try { re = new RegExp(s.formato); } catch (e) {}
+    if (!re || !re.test(clave) || !/^[A-Za-z0-9-]{8,200}$/.test(clave)) return { e: 'Esa clave no parece completa. Copiala entera, sin espacios.' };
+    var nombre = String($('nombre').value || '').replace(/\s+/g, ' ').trim(), largo = nombre.length;
+    if (largo < 1 || largo > 20 || /[<>\x00-\x1f\u2028\u2029]/.test(nombre)) return { e: 'Poné un nombre de 1 a 20 letras.' };
+    var idioma = $('idioma').value;
+    if (!P.idiomas[idioma] || !P.idiomas[idioma].pc) return { e: 'Elegí cómo preferís ver las películas.' };
+    return { serv: serv, nom: nom, clave: clave, nombre: nombre, idioma: idioma };
+  }
+  // como comprobarClave: cb(null | 'aviso…' | {e:'texto'}). Si el navegador no deja (CORS) o no hay red: aviso y se sigue.
+  function comprobar(v, cb) {
+    var x = new XMLHttpRequest(), fin = false, hecho = function (r) { if (!fin) { fin = true; cb(r); } };
+    try { x.open('GET', P.servicios[v.serv].comprobar, true); x.setRequestHeader('Authorization', 'Bearer ' + v.clave); } catch (e) { return hecho('No pude comprobar tu clave desde aquí; la mando igual.'); }
+    x.timeout = 15000;
+    x.onload = function () {
+      var j = null, t = String(x.responseText || ''); try { j = JSON.parse(t); } catch (e) {}
+      if (v.serv === 'torbox') {
+        if (/PLAN_RESTRICTED_FEATURE|UPGRADE_REQUIRED/.test(t)) return hecho({ e: 'Tu cuenta de TorBox no es de pago: Prisma necesita una cuenta de pago.' });
+        if (x.status === 401 || x.status === 403 || (x.status < 500 && j && j.success === false)) return hecho({ e: 'TorBox dice que esa clave no es válida. Copiala otra vez desde su web.' });
+        if (x.status !== 200 || !j || j.success !== true) return hecho('TorBox no respondió bien ahora; la mando igual.');
+        var d = j.data || {}; return hecho(d.plan === 0 || d.plan === '0' ? 'Tu cuenta de TorBox es gratuita: para ver al momento hace falta un plan de pago.' : null);
+      }
+      if (x.status === 401) return hecho({ e: v.nom + ' dice que esa clave no es válida. Copiala otra vez desde su web.' });
+      if (x.status === 403) return hecho({ e: v.nom + ' tiene tu cuenta bloqueada o sin permisos. Miralo en su web.' });
+      if (x.status !== 200 || !j) return hecho(v.nom + ' no respondió bien ahora; la mando igual.');
+      return hecho(j.type !== 'premium' ? { e: 'Tu cuenta de ' + v.nom + ' no es de pago: Prisma necesita una cuenta de pago.' } : null);
+    };
+    x.onerror = x.ontimeout = function () { hecho('No pude comprobar tu clave desde esta página (tu navegador no deja preguntarle a ' + v.nom + '). La mando igual: si en la tele no salen versiones, revisala.'); };
+    x.send();
+  }
+  // como reservaSinAio + configDeAmigo (sin AIOStreams): el PRISMA1 del amigo
+  function prisma1De(v) {
+    var m = { '{{CLAVE}}': v.clave, '{{SERVICIO}}': v.serv, '{{SERVICIO_NOMBRE}}': v.nom };
+    var torrentio = sustituir(P.reserva.torrentio, m).replace(/\/manifest\.json$/, '');
+    if (torrentio.indexOf('{{') >= 0 || !esHttps(torrentio)) return null;
+    var comet = '', c = P.reserva.comet;
+    if (c && esHttps(c.base) && c.ajustes && typeof c.ajustes === 'object') {
+      var aj = sustituir(c.ajustes, m);
+      if (JSON.stringify(aj).indexOf('{{') < 0) comet = c.base.replace(/\/+$/, '') + '/' + E.b64(E.utf8(JSON.stringify(aj)));
+    }
+    var pc = P.config, idi = P.idiomas[v.idioma] || {}, subs = (pc.subtitulos || []).filter(esHttps), sp = {}, k;
+    var cfg = { amigo: { v: 1, servicio: v.serv, idioma: v.idioma, aio: 'no', informes: false, plantilla: P.version, creado: new Date().toISOString(), desde: 'tele' },
+      streams: torrentio, streamsPor: {}, servicio: v.serv, meta: pc.meta, subtitulos: subs.length ? subs : ['https://opensubtitles-v3.strem.io'],
+      tmdbKey: '', mdblistKey: '', perfiles: [['invitados', v.nombre]], ajustesIniciales: {}, cacheTele: 'http://127.0.0.1:9', teleLan: 'http://127.0.0.1:9' };
+    cfg.streamsPor[v.serv] = torrentio;
+    if (comet) cfg.streamsExtra = [{ n: 'Comet', serv: v.serv, u: comet }];
+    if (esHttps(pc.catalogos)) cfg.catalogos = pc.catalogos;
+    for (k in (idi.pc || {})) if (idi.pc.hasOwnProperty(k)) sp[k] = idi.pc[k];
+    cfg.ajustesIniciales = sp;
+    var txt = 'PRISMA1:' + E.b64(E.utf8(JSON.stringify({ v: 1, config: cfg, perfil: 'invitados' })));
+    return E.leerPrisma1(txt) ? txt : null;
+  }
   $('numeros').addEventListener('input', function () {
     var d = E.normalizar(this.value).slice(0, 12);
     this.value = d.replace(/(\d{4})(?=\d)/g, '$1 ');
   });
   b.addEventListener('click', function () {
-    var txt = $('codigo').value.trim(), num = E.normalizar($('numeros').value);
-    if (!E.leerPrisma1(txt)) return estado('Ese código PRISMA1 no está completo. Copialo entero del mensaje de Iván.', 'mal');
+    var num = E.normalizar($('numeros').value), aviso = null;
+    if (modo === 'codigo') {
+      var t0 = $('codigo').value.trim();
+      if (!E.leerPrisma1(t0)) return estado('Ese código PRISMA1 no está completo. Copialo entero del mensaje que te pasaron.', 'mal');
+      if (!E.valido(num)) return estado('Faltan números: son 12, los que se ven grandes en la tele.', 'mal');
+      return mandar(t0, num, null);
+    }
+    if (!P) return estado(plantillaMal ? 'No pude cargar los datos de Prisma. Recargá la página o usá un código PRISMA1.' : 'Un momento, cargando…', 'mal');
+    var v = datosCuenta();
+    if (v.e) return estado(v.e, 'mal');
     if (!E.valido(num)) return estado('Faltan números: son 12, los que se ven grandes en la tele.', 'mal');
+    b.disabled = true; estado('Comprobando tu clave con ' + v.nom + '…');
+    comprobar(v, function (r) {
+      if (r && r.e) { b.disabled = false; return estado(r.e, 'mal'); }
+      var txt = prisma1De(v);
+      if (!txt) { b.disabled = false; return estado('Esta página está dañada (plantilla). Avisá a quien te pasó Prisma.', 'mal'); }
+      mandar(txt, num, r || null);
+    });
+  });
+  function mandar(txt, num, aviso) {
     b.disabled = true; estado('Cifrando…');
+    var pre = aviso ? aviso + ' ' : '';
     setTimeout(function () {
       var tema = E.tema(num), cuerpo = E.cifrar(txt, num), desde = Math.floor(Date.now() / 1000) - 2, listo = false;
       var x = new XMLHttpRequest();
       x.open('POST', E.NTFY + tema, true);
       x.onload = function () {
         if (x.status < 200 || x.status >= 300) { b.disabled = false; return estado('No se pudo mandar (error ' + x.status + '). Probá de nuevo en un minuto.', 'mal'); }
-        estado('Mandado. Esperando a que la tele conteste…');
+        estado(pre + 'Mandado. Esperando a que la tele conteste…', aviso ? 'aviso' : '');
         var intentos = 0;
         (function mirar() {
           if (listo) return;
@@ -71,7 +217,7 @@
           y.open('GET', E.NTFY + tema + '/json?poll=1&since=' + desde, true);
           y.onload = function () {
             if (String(y.responseText).split('\n').some(function (l) { try { var m = JSON.parse(l); return m.event === 'message' && m.message === 'recibido'; } catch (e) { return false; } })) {
-              listo = true; $('codigo').value = ''; return estado('¡Listo! La tele ya está configurada.', 'ok');
+              listo = true; $('codigo').value = ''; $('clave').value = ''; txt = ''; return estado('¡Listo! La tele ya está configurada.' + (aviso ? ' (' + aviso + ')' : ''), 'ok');
             }
             if (++intentos < 20) setTimeout(mirar, 4000); else { b.disabled = false; estado('La tele no contestó. ¿Está prendida con Prisma abierto y los mismos números en pantalla?', 'mal'); }
           };
@@ -82,7 +228,7 @@
       x.onerror = function () { b.disabled = false; estado('Sin conexión. Revisá internet y probá de nuevo.', 'mal'); };
       x.send(cuerpo);
     }, 30);
-  });
+  }
 })();
 </script>
 </body>
