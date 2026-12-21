@@ -68,9 +68,12 @@
     if (!o || o.v !== 1 || !o.config || typeof o.config !== 'object') return null;
     c = o.config;
     if (typeof c.streams !== 'string' || !/^https:\/\//.test(c.streams) || typeof c.meta !== 'string') return null;
+    var amigo = !!c.amigo;   // (1.41.6) la marca se devuelve aparte (cascara.js la guarda al emparejar) y se quita de la config
     delete c.cachePC; delete c.amigo;
     c.cacheTele = 'http://127.0.0.1:9';     // en la Samsung no hay cache de la tele: que falle al momento
-    return { config: c, perfil: /^(ivan|eva|invitados)$/.test(o.perfil || '') ? o.perfil : '' };
+    var r = { config: c, perfil: /^(ivan|eva|invitados)$/.test(o.perfil || '') ? o.perfil : '' };
+    if (amigo) r.amigo = true;
+    return r;
   }
 
   raiz.CINE_EMPAREJAR = { NTFY: NTFY, normalizar: normalizar, valido: valido, codigoNuevo: codigoNuevo, bonito: bonito, tema: tema, clave: clave,
