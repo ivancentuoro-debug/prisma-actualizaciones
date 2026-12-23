@@ -1,7 +1,7 @@
 {
  "canal": "avisos",
  "v": 1,
- "creado": "2026-12-21T15:38:13.158Z",
+ "creado": "2026-12-23T08:19:24.097Z",
  "avisos": [
   {
    "id": "traslado-movil-1",
@@ -420,6 +420,58 @@
       "Entra a «Completa el teu Prisma».",
       "Segueix es passos de SubDL i SubSource (són de franc)."
      ]
+    }
+   }
+  },
+  {
+   "id": "novedades-1418-1",
+   "tema": "novedades",
+   "prioridad": "info",
+   "desde": "2026-12-23T08:19:17.791Z",
+   "hasta": "2027-01-06T00:00:00Z",
+   "titulo": "Hay novedades en Prisma",
+   "texto": "Hoy van llegando cosas nuevas, poco a poco. Si algo va raro, cuéntalo desde Ajustes, en «Contar un problema».",
+   "boton": {
+    "accion": "informarProblema"
+   },
+   "cerrable": true,
+   "noVolver": true,
+   "i18n": {
+    "es-419": {
+     "titulo": "Hay novedades en Prisma",
+     "texto": "Hoy van llegando cosas nuevas, de a poco. Si algo funciona raro, cuéntalo desde Configuración, en «Contar un problema»."
+    },
+    "es-AR": {
+     "titulo": "Hay novedades en Prisma",
+     "texto": "Hoy van llegando cosas nuevas, de a poco. Si algo anda raro, contalo desde Configuración, en «Contar un problema»."
+    },
+    "en": {
+     "titulo": "There's something new in Prisma",
+     "texto": "New things are arriving today, little by little. If anything seems off, tell us from Settings, in «Report a problem»."
+    },
+    "pt": {
+     "titulo": "Há novidades no Prisma",
+     "texto": "Hoje vão chegando coisas novas, pouco a pouco. Se algo estiver estranho, conte em Configurações, em «Relatar um problema»."
+    },
+    "fr": {
+     "titulo": "Du nouveau dans Prisma",
+     "texto": "Des nouveautés arrivent aujourd'hui, petit à petit. Si quelque chose semble bizarre, dites-le depuis les Réglages, dans «Signaler un problème»."
+    },
+    "it": {
+     "titulo": "Novità in Prisma",
+     "texto": "Oggi arrivano cose nuove, poco alla volta. Se qualcosa non va, raccontalo dalle Impostazioni, in «Segnala un problema»."
+    },
+    "de": {
+     "titulo": "Neues in Prisma",
+     "texto": "Heute kommen nach und nach neue Dinge dazu. Wenn etwas seltsam wirkt, melde es in den Einstellungen unter «Ein Problem melden»."
+    },
+    "ca": {
+     "titulo": "Hi ha novetats a Prisma",
+     "texto": "Avui van arribant coses noves, a poc a poc. Si alguna cosa va estranya, explica-ho des de Configuració, a «Explicar un problema»."
+    },
+    "ca-mallorca": {
+     "titulo": "Hi ha novetats a Prisma",
+     "texto": "Avui van arribant coses noves, a poc a poc. Si qualque cosa va estranya, explica-ho des de Configuració, a «Explicar un problema»."
     }
    }
   }
