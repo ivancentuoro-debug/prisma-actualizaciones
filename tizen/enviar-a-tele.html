@@ -34,14 +34,14 @@
 <main>
   <div class="marca">Prisma</div>
   <h1>Configurar una tele</h1>
-  <p class="sub">Para la tele Samsung con Prisma instalado. Configurala con tu cuenta de TorBox o Real-Debrid, o con un código PRISMA1. Nada viaja en claro: va cifrado con los números de la tele.</p>
+  <p class="sub">Para la tele Samsung con Prisma instalado. Configurala con tu código PRISMA1. Nada viaja en claro: va cifrado con los números de la tele.</p>
 
   <div class="modos" role="group" aria-label="Cómo configurar">
-    <button type="button" id="modo-cuenta" aria-pressed="true">Con mi cuenta</button>
-    <button type="button" id="modo-codigo" aria-pressed="false">Tengo un código PRISMA1</button>
+    <button type="button" id="modo-cuenta" aria-pressed="false" hidden>Con mi cuenta</button><!-- (23-12, plantilla-fuera) -->
+    <button type="button" id="modo-codigo" aria-pressed="true">Tengo un código PRISMA1</button>
   </div>
 
-  <div id="bloque-cuenta">
+  <div id="bloque-cuenta" class="oculto">
     <label for="servicio">1. Tu servicio</label>
     <select id="servicio"></select>
     <label for="clave">Tu clave</label>
@@ -54,7 +54,7 @@
     <p class="ayuda">Tu clave no se guarda en esta página: va cifrada a tu tele y solo se queda allí.</p>
   </div>
 
-  <div id="bloque-codigo" class="oculto">
+  <div id="bloque-codigo">
     <label for="codigo">1. Tu código PRISMA1 (el que te pasaron por WhatsApp)</label>
     <textarea id="codigo" placeholder="PRISMA1:…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
   </div>
@@ -73,7 +73,7 @@
 (function () {
   'use strict';
   var E = window.CINE_EMPAREJAR, $ = function (id) { return document.getElementById(id); };
-  var est = $('estado'), b = $('enviar'), modo = 'cuenta', P = null, plantillaMal = false;
+  var est = $('estado'), b = $('enviar'), modo = 'codigo', P = null, plantillaMal = true;   // (23-12, plantilla-fuera) sin plantilla publica
   function estado(t, cls) { est.textContent = t; est.className = cls || ''; }
   // ---- (14-12, 1.40) «Con mi cuenta»: un amigo configura su tele con SU TorBox o Real-Debrid, sin código de nadie.
   // Lo mismo que el asistente de amigos de Prisma para Windows (pc\prisma-pc.js: validarAmigo, comprobarClave,
@@ -99,6 +99,7 @@
   function opcion(sel, v, txt) { var o = document.createElement('option'); o.value = v; o.textContent = txt; sel.appendChild(o); }
   function ponerDonde() { var s = P && P.servicios[$('servicio').value]; $('donde').textContent = s && s.donde ? 'Dónde está: ' + s.donde : ''; }
   (function cargarPlantilla() {
+    if (plantillaMal) return;   // (23-12, plantilla-fuera) ya no hay plantilla publica que pedir
     var x = new XMLHttpRequest(); x.open('GET', 'plantilla-amigo.json?t=' + Date.now(), true);
     x.onload = function () {
       var p = null; try { p = JSON.parse(String(x.responseText || '').replace(/^\uFEFF/, '')); } catch (e) {}
