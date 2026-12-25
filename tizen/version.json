@@ -1,16 +1,16 @@
 {
  "canal": "tizen",
- "version": "4.21.0+a48de71837",
- "creado": "2026-12-24T19:23:00.039Z",
+ "version": "4.21.0+5345a33b72",
+ "creado": "2026-12-25T10:39:27.424Z",
  "cascaraMinima": "1.0.0",
  "paquete": {
   "archivo": "prisma-app.json",
-  "tam": 11046491,
-  "sha512": "3de369a1cb10ff76df45f957ec28c45fae30427eb07375a8ddee11e0577378d17c09804afc74aa5bb42073826c31362a70b5687da035504d8126a560166e317b"
+  "tam": 11046676,
+  "sha512": "af9783ae7533650fca012a452ce43972d6d0fda2efbea238e1ed64bdf1739d70f30da55baf7ee40ccb80fb0f39e018873425f01dee4bbb1d566c8f43b83ac76c"
  },
  "wgt": {
   "archivo": "Prisma.wgt",
-  "tam": 3514991,
-  "sha256": "b0434cb52bb5908f73098a61ed5b98d5184d2c5c208521a8cd2c2194c6b623d5"
+  "tam": 3515038,
+  "sha256": "14d3b062ea7fd02d28022cb6e4b87d67d9eadff3148969fe3fca2a0dcaba2f5f"
  }
 }
