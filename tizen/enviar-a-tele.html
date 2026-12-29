@@ -123,7 +123,7 @@
   // como validarAmigo: {serv, nom, clave, nombre, idioma} o {e:'texto'}
   function datosCuenta() {
     var serv = $('servicio').value, s = P.servicios[serv];
-    if (!s) return { e: 'Elegí TorBox o Real-Debrid.' };
+    if (!s) return { e: 'Elegí tu servicio.' };
     var nom = s.nombre || serv, clave = String($('clave').value || '').replace(/\s+/g, ''), re = null;
     if (!clave) return { e: 'Escribí o pegá tu clave de ' + nom + '.' };
     try { re = new RegExp(s.formato); } catch (e) {}
@@ -142,10 +142,10 @@
     x.onload = function () {
       var j = null, t = String(x.responseText || ''); try { j = JSON.parse(t); } catch (e) {}
       if (v.serv === 'torbox') {
-        if (/PLAN_RESTRICTED_FEATURE|UPGRADE_REQUIRED/.test(t)) return hecho({ e: 'Tu cuenta de TorBox no es de pago: Prisma necesita una cuenta de pago.' });
+        if (/PLAN_RESTRICTED_FEATURE|UPGRADE_REQUIRED/.test(t)) return hecho({ e: 'Tu cuenta de TorBox es de las gratuitas y Prisma no puede usarla.' });
         if (x.status === 401 || x.status === 403 || (x.status < 500 && j && j.success === false)) return hecho({ e: 'TorBox dice que esa clave no es válida. Copiala otra vez desde su web.' });
         if (x.status !== 200 || !j || j.success !== true) return hecho('TorBox no respondió bien ahora; la mando igual.');
-        var d = j.data || {}; return hecho(d.plan === 0 || d.plan === '0' ? 'Tu cuenta de TorBox es gratuita: para ver al momento hace falta un plan de pago.' : null);
+        var d = j.data || {}; return hecho(d.plan === 0 || d.plan === '0' ? 'Tu cuenta de TorBox es de las gratuitas: puede que muchas cosas no se abran.' : null);
       }
       if (x.status === 401) return hecho({ e: v.nom + ' dice que esa clave no es válida. Copiala otra vez desde su web.' });
       if (x.status === 403) return hecho({ e: v.nom + ' tiene tu cuenta bloqueada o sin permisos. Miralo en su web.' });
